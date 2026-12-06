@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Secrets / credentials / local config
+.env
+*.env
+*credentials*
+*secret*
+
+# SQL Server / database binaries & logs
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.trn
+
+# Power BI temp / backups
+*.pbix.bak
+# El PBIX de esta entrega supera 100 MB. El repositorio apunta a su descarga.
+/powerbi/INF432_PF_GXX_Informes.pbix
+~$*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Large data files / Bronze intermediate CSV staging (generated from data/raw/*.parquet)
+data/staging_bronze/
+*.csv.bak
+
+# Archivos locales de Power BI Desktop
+**/.pbi/cache.abf
+**/.pbi/localSettings.json

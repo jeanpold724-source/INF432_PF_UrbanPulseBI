@@ -1,0 +1,16 @@
+# Anexo A · Ficha del proyecto
+
+| Campo | Detalle |
+|---|---|
+| **Nombre del equipo** | Urban Pulse BI |
+| **Integrantes (hasta 3; nombre completo y registro)** | Jhamil Serrudo (213121662)<br>Jean Pold Magno Cayo (222008938) |
+| **Rubro y organización o escenario** | Transporte Urbano y Movilidad Regulada — **Operadora de Flota y Despacho de Taxis Verdes (*Green Taxis / LPEP*) en Nueva York** (escenario construido sobre datos públicos oficiales 2021–2025). |
+| **Base de datos elegida (nombre, enlace o autorización)** | **NYC TLC Green Taxi Trip Records (2021–2025)** + **NYC Taxi Zones & Borough Population (DCP)** + **Open-Meteo NYC Daily Weather** + **US/NY Public Holidays**.<br>Enlaces: `https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page` · `https://data.cityofnewyork.us/d/xywu-7bv9` · `https://open-meteo.com/` |
+| **Enlace al repositorio de GitHub** | Pendiente de publicar |
+| **Decisión 1 (decisor, frecuencia, KPI)** | **Planificación mensual de capacidad de flota, turnos y metas de recaudación** · *Decisor:* Gerente de Operaciones y Finanzas · *Frecuencia:* Mensual · *KPI:* Precisión del pronóstico de demanda/ingresos ($1 - \text{MAPE}$) y desvío real vs. proyectado ($\frac{\text{Real} - \text{Pronóstico}}{\text{Pronóstico}}$). |
+| **Decisión 2 (decisor, frecuencia, KPI)** | **Rebalanceo territorial de flota y priorización de zonas operativas** · *Decisor:* Jefe de Despacho y Cobertura · *Frecuencia:* Trimestral · *KPI:* Ingreso promedio por milla útil y tasa de concentración de viajes por segmento de zona ($\frac{\text{Viajes del segmento}}{\text{Total viajes}}$). |
+| **Decisión 3 (decisor, frecuencia, KPI)** | **Incentivos de cobro digital y asignación estratégica a viajes de alta propina** · *Decisor:* Gerente Comercial / Calidad de Servicio · *Frecuencia:* Semanal · *KPI:* Tasa de viajes con propina alta $\ge 15\%$ ($\frac{\text{Viajes tarjeta con propina} \ge 15\%}{\text{Total viajes con tarjeta}}$). |
+| **Fuentes de datos (enlace, formato, filas, período)** | 1) **NYC TLC Green Taxi:** 60 archivos Parquet (`2021-01` a `2025-12`), **3 947 810 filas crudas** (`nyc.gov`).<br>2) **NYC Taxi Zone Lookup + DCP Population (`xywu-7bv9`):** CSV (265 zonas) + JSON (6 filas por *borough*).<br>3) **Open-Meteo NYC Historical Weather:** JSON, **1 826 días** (`2021-01-01` a `2025-12-31`).<br>4) **Nager.Date US/NY Holidays:** JSON, **85 registros crudos (60 fechas distintas aplicables a NY)** (2021–2025). |
+| **Serie para Prophet y ARIMA (variable, nivel de agregación, n.º de períodos)** | **Ingresos mensuales totales (`total_amount` USD) y demanda mensual de viajes** de `gold.agg_monthly_trips` · Agregación **mensual** · **60 períodos** continuos (ene. 2021 – dic. 2025; entrenamiento 48 meses 2021–2024, prueba 12 meses 2025). |
+| **Otros dos algoritmos y la decisión que apoya cada uno** | 1) **k-means (Agrupamiento):** Segmentación de las **243 zonas operativas** activas de NYC según volumen, ticket, distancia, tasa de propina y patrón horario/climático → apoya **Decisión 2**.<br>2) **Árbol de decisión (Clasificación):** Clasificación interpretable de viajes con tarjeta para predecir **propina alta ($\ge 15\%$)** según hora pico, distrito, clima, distancia y tarifa → apoya **Decisión 3**. |
+| **Aprobación del docente** | ☐ Aprobado   ☐ Aprobado con ajustes   ☐ Rehacer <br> Observaciones: |
