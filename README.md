@@ -1,6 +1,6 @@
 # INF432 · Urban Pulse BI · Sistema de Soporte a la Decisión
 
-El equipo se identifica como **Urban Pulse BI**. El proyecto conserva los nombres internos de los archivos. El nombre definitivo del repositorio debe ajustarse a la indicación del docente cuando no se tiene número de grupo.
+El equipo se identifica como **Urban Pulse BI**. El repositorio utiliza `INF432_PF_UrbanPulseBI` y conserva los nombres internos `INF432_PF_GXX_*` hasta que el docente asigne un número de grupo oficial (`INF432_PF_G##`, conforme a la sección 6.1 del enunciado).
 
 ## 1. Información general
 * **Asignatura:** INF432 · Sistemas para el Soporte a la Toma de Decisiones (UAGRM – FICCT)
@@ -34,21 +34,25 @@ El equipo se identifica como **Urban Pulse BI**. El proyecto conserva los nombre
 INF432_PF_UrbanPulseBI/
 ├── README.md
 ├── .gitignore
+├── .gitattributes
+├── ejecutar_proyecto.ps1           # Orquestador: -Modo Inicial | Actualizar | Mineria | Validar
 ├── data/
 │   └── raw/
-│   │   ├── trips/                  # 60 Parquet oficiales (2021-01 a 2025-12)
-│   │   ├── catalogs/               # taxi_zone_lookup.csv + nyc_population_borough.json
-│   │   ├── weather/                # nyc_weather_2021_2025.json
-│   │   └── holidays/               # us_holidays_2021_2025.json
+│       ├── trips/                  # 60 Parquet oficiales (2021-01 a 2025-12)
+│       ├── catalogs/               # taxi_zone_lookup.csv + nyc_population_borough.json
+│       ├── weather/                # nyc_weather_2021_2025.json
+│       └── holidays/               # us_holidays_2021_2025.json
 ├── sql/
 │   ├── 00_base_y_esquemas/         # BD INF432_DW_GreenTaxi, esquemas bronze/silver/gold/etl y control
 │   ├── 01_bronze/                  # Exportador 1:1 a CSV staging + DDL + SP bronze.load_bronze
 │   ├── 02_silver/                  # DDL + SP silver.load_silver + rechazos + quality_checks_silver.sql
 │   ├── 03_gold/                    # Modelo estrella físico + SCD + SP gold.load_gold + vistas minería
-│   ├── 04_consultas/               # >= 5 consultas analíticas (ROLLUP/CUBE, LAG, RANK, etc.)
+│   ├── 04_consultas/               # 7 consultas analíticas (ROLLUP/CUBE, LAG, RANK, DENSE_RANK, etc.)
 │   ├── ejecutar_todo.sql           # Instalación en una base nueva
+│   ├── cargar_capas.sql            # Carga secuencial Bronce -> Plata -> Oro
 │   ├── actualizar_corte.sql        # Recarga del corte 2021–2025
-│   └── validar_resultados.sql       # Contraste de tablas y métricas
+│   ├── revision_actual_powerbi.sql # Consultas de contraste contra tablero Power BI
+│   └── validar_resultados.sql      # Contraste de tablas y métricas
 ├── mineria/
 │   ├── requirements.txt
 │   ├── 01_prophet.ipynb
@@ -59,7 +63,7 @@ INF432_PF_UrbanPulseBI/
 │   ├── 01_Modelo_y_Medidas_DAX.md
 │   ├── 02_Guia_5_Paginas_PowerBI.md
 │   ├── 03_Script_Conexion_M_Gold.pq
-│   ├── INF432_PF_GXX_Informes.pbix  # Archivo nativo guardado con los datos del corte revisado
+│   ├── INF432_PF_GXX_Informes.pbix  # Excluido en .gitignore (>100 MB); usar enlace en sección 5
 │   └── INF432_PF_GXX_Informes.pdf   # Exportación de las cinco páginas
 └── docs/
     ├── AnexoA_Ficha_Proyecto.md
@@ -69,7 +73,7 @@ INF432_PF_UrbanPulseBI/
     ├── INF432_PF_GXX_Informe.docx / .pdf
     ├── INF432_PF_GXX_Bitacora_ETL.docx / .pdf
     ├── INF432_PF_GXX_Diapositivas.pptx / .pdf
-    └── figuras/                        # 14 figuras PNG (arquitectura, OLAP, ML, Power BI)
+    └── figuras/                        # 17 figuras PNG (arquitectura, OLAP, ML y 5 páginas Power BI)
 ```
 
 ---
