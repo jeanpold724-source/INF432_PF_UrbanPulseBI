@@ -103,7 +103,7 @@ powershell -ExecutionPolicy Bypass -File .\ejecutar_proyecto.ps1 -Modo Validar
 ## 5. Material de entrega
 
 - [Informe técnico](docs/INF432_PF_GXX_Informe.pdf), [bitácora ETL](docs/INF432_PF_GXX_Bitacora_ETL.pdf), [diapositivas](docs/INF432_PF_GXX_Diapositivas.pdf) y [tablero de cinco páginas](powerbi/INF432_PF_GXX_Informes.pdf). Los archivos editables acompañan cada PDF, junto con las consultas de auditoría en [sql/validar_resultados.sql](sql/validar_resultados.sql) y [sql/revision_actual_powerbi.sql](sql/revision_actual_powerbi.sql).
-- El archivo editable `powerbi/INF432_PF_GXX_Informes.pbix` (~178 MiB) supera el límite de 100 MB de GitHub, por lo que está excluido en `.gitignore`; la exportación completa de sus cinco páginas se encuentra en [powerbi/INF432_PF_GXX_Informes.pdf](powerbi/INF432_PF_GXX_Informes.pdf) junto con la documentación del modelo y medidas DAX en `powerbi/`.
+- El archivo editable `powerbi/INF432_PF_GXX_Informes.pbix` (~178 MiB) supera el límite de 100 MB de GitHub, por lo que está excluido en `.gitignore` y disponible para descarga en Google Drive: [Descargar INF432_PF_GXX_Informes.pbix](https://drive.google.com/file/d/1YnvsSwdbAEr3nHQ8NJiNi_OYvWd6-V0V/view?usp=sharing). La exportación completa en PDF se encuentra en [powerbi/INF432_PF_GXX_Informes.pdf](powerbi/INF432_PF_GXX_Informes.pdf) junto con la documentación del modelo y medidas DAX en `powerbi/`.
 - Los 60 archivos Parquet originales y catálogos están incluidos en `data/raw/` (82,58 MB en lote total, cada archivo individual entre 1,12 MB y 2,17 MB). Los CSV intermedios de *staging* (`data/staging_bronze/`) se generan automáticamente al ejecutar el script de carga.
 
 ## 6. Publicación
