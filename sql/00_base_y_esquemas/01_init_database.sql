@@ -15,31 +15,45 @@ Advertencia:
 ===============================================================================
 */
 USE master;
-GO
 
-IF EXISTS (SELECT 1 FROM sys.databases WHERE name = 'INF432_DW_GreenTaxi')
-BEGIN
-    THROW 51001, N'La base ya existe. Use el modo Actualizar para volver a cargar el corte.', 1;
-END;
-GO
 
+GO
+IF EXISTS (SELECT 1
+           FROM   sys.databases
+           WHERE  name = 'INF432_DW_GreenTaxi')
+    BEGIN
+        THROW 51001, N'La base ya existe. Use el modo Actualizar para volver a cargar el corte.', 1;
+    END
+
+
+GO
 CREATE DATABASE INF432_DW_GreenTaxi;
-GO
 
-ALTER DATABASE INF432_DW_GreenTaxi SET RECOVERY SIMPLE;
-GO
 
+GO
+ALTER DATABASE INF432_DW_GreenTaxi
+    SET RECOVERY SIMPLE;
+
+
+GO
 USE INF432_DW_GreenTaxi;
-GO
 
+
+GO
 CREATE SCHEMA bronze;
+
+
 GO
 CREATE SCHEMA silver;
+
+
 GO
 CREATE SCHEMA gold;
+
+
 GO
 CREATE SCHEMA etl;
-GO
 
-PRINT '>> Base de datos INF432_DW_GreenTaxi y esquemas (bronze, silver, gold, etl) creados correctamente.';
+
 GO
+PRINT '>> Base de datos INF432_DW_GreenTaxi y esquemas (bronze, silver, gold, etl) creados correctamente.';

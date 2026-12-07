@@ -1,10 +1,10 @@
 # INF432 · Urban Pulse BI · Sistema de Soporte a la Decisión
 
-El equipo se identifica como **Urban Pulse BI**. El repositorio utiliza `INF432_PF_UrbanPulseBI` y conserva los nombres internos `INF432_PF_GXX_*` hasta que el docente asigne un número de grupo oficial (`INF432_PF_G##`, conforme a la sección 6.1 del enunciado).
+El equipo se identifica como **Urban Pulse BI**. El repositorio se publica bajo el nombre `INF432_PF_UrbanPulseBI`, conservando la nomenclatura `INF432_PF_GXX_*` en los entregables documentales y de Power BI.
 
 ## 1. Información general
 * **Asignatura:** INF432 · Sistemas para el Soporte a la Toma de Decisiones (UAGRM – FICCT)
-* **Integrantes:** Jhamil Serrudo (213121662). Jean Pold Magno Cayo (222008938). Aporte al proyecto: 50 % por integrante.
+* **Integrantes:** Jhamil Serrudo (213121662, aporte: 45 %) y Jean Pold Magno Cayo (222008938, aporte: 55 %).
 * **Rubro y escenario:** Transporte Urbano y Movilidad Regulada — **Operadora de Flota y Despacho de Taxis Verdes (*Green Taxis / Boro Taxis*) en Nueva York (2021–2025)**.
 * **Objetivo del DSS:** Integrar los registros reales de viajes, catálogos geográficos/demográficos, clima diario y feriados en un Data Warehouse por capas (Bronce, Plata, Oro + Control ETL) en SQL Server, aplicar **Prophet**, **ARIMA**, **k-means** y **Árbol de decisión** leyendo y escribiendo en la capa Oro, y exponer un tablero ejecutivo de 5 páginas en Power BI para la toma de decisiones operativas y comerciales.
 
@@ -103,9 +103,10 @@ powershell -ExecutionPolicy Bypass -File .\ejecutar_proyecto.ps1 -Modo Validar
 ## 5. Material de entrega
 
 - [Informe técnico](docs/INF432_PF_GXX_Informe.pdf), [bitácora ETL](docs/INF432_PF_GXX_Bitacora_ETL.pdf), [diapositivas](docs/INF432_PF_GXX_Diapositivas.pdf) y [tablero de cinco páginas](powerbi/INF432_PF_GXX_Informes.pdf). Los archivos editables acompañan cada PDF, junto con las consultas de auditoría en [sql/validar_resultados.sql](sql/validar_resultados.sql) y [sql/revision_actual_powerbi.sql](sql/revision_actual_powerbi.sql).
-- El archivo editable `powerbi/INF432_PF_GXX_Informes.pbix` (~178 MiB) supera el límite de 100 MB de GitHub, por lo que está excluido en `.gitignore` y disponible únicamente en el paquete local o mediante enlace externo: `[Pendiente: agregar enlace de descarga de INF432_PF_GXX_Informes.pbix]`.
-- El ZIP incluye los 60 Parquet originales y los catálogos. El lote de viajes supera los 50 MB. Para el repositorio, se puede publicar un enlace al lote completo o dirigir al portal de TLC ya citado y especificar los 60 meses de Green Taxi. Los CSV de staging se generan con el script de carga.
+- El archivo editable `powerbi/INF432_PF_GXX_Informes.pbix` (~178 MiB) supera el límite de 100 MB de GitHub, por lo que está excluido en `.gitignore`; la exportación completa de sus cinco páginas se encuentra en [powerbi/INF432_PF_GXX_Informes.pdf](powerbi/INF432_PF_GXX_Informes.pdf) junto con la documentación del modelo y medidas DAX en `powerbi/`.
+- Los 60 archivos Parquet originales y catálogos están incluidos en `data/raw/` (82,58 MB en lote total, cada archivo individual entre 1,12 MB y 2,17 MB). Los CSV intermedios de *staging* (`data/staging_bronze/`) se generan automáticamente al ejecutar el script de carga.
 
 ## 6. Publicación
 
-El enunciado pide publicar en GitHub, conservar aportes de ambos integrantes con sus cuentas y marcar la versión revisada con la etiqueta `entrega-final`. En el aula se entrega el enlace del repositorio. Si es privado, el docente debe tener acceso. Agreguen aquí el enlace de descarga del PBIX y el enlace del repositorio una vez disponibles.
+- **Repositorio GitHub:** https://github.com/jeanpold724-source/INF432_PF_UrbanPulseBI
+- **Versión etiquetada:** `entrega-final`
